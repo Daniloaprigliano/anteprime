@@ -76,6 +76,9 @@
   const ul=$('lista'); ul.textContent='';
   const riga=(x,pre)=>{const li=document.createElement('li');li.textContent=pre+x.nome;if(x.nota){const s=document.createElement('span');s.className='nt';s.textContent=' · '+x.nota;li.appendChild(s);}ul.appendChild(li);};
   si.forEach(x=>riga(x,'✅ ')); no.forEach(x=>riga(x,'— '));
+  let mio='';try{mio=(localStorage.getItem('aperitivo21_nome')||'').toLowerCase();}catch(_){}
+  const me=mio&&a.find(x=>String(x.nome).toLowerCase()===mio);
+  if(me&&!$('ok').dataset.fatto){$('ok').textContent='Hai risposto come '+me.nome+': '+(me.risposta==='si'?'ci sei.':'non ci sei.')+' Puoi cambiare quando vuoi.';}
   if(!a.length){const li=document.createElement('li');li.textContent='Ancora nessuna risposta: sii il primo!';ul.appendChild(li);}
  };
  const errore=()=>{$('lista').innerHTML='';const li=document.createElement('li');li.textContent='L’elenco non si carica in questo momento: riprova fra poco.';$('lista').appendChild(li);};
@@ -88,7 +91,7 @@
   $('ok').textContent='Salvo…';
   fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome,risposta,nota})})
    .then(r=>r.ok?r.json():Promise.reject())
-   .then(d=>{mostra(d);try{localStorage.setItem('aperitivo21_nome',nome);}catch(_){}$('ok').textContent=risposta==='si'?'Segnato, ci vediamo lunedì!':'Segnato, sarà per la prossima.';})
+   .then(d=>{mostra(d);try{localStorage.setItem('aperitivo21_nome',nome);}catch(_){}$('ok').dataset.fatto='1';$('ok').textContent=risposta==='si'?'Segnato, ci vediamo lunedì!':'Segnato, sarà per la prossima.';})
    .catch(()=>{$('ok').textContent='Non sono riuscito a salvare: riprova fra poco.';});
  });
  carica(); setInterval(carica,60000);
