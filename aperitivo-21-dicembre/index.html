@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Aperitivo di Natale · lunedì 21 dicembre</title>
 <meta property="og:title" content="Aperitivo di Natale · lunedì 21 dicembre, 19:30">
-<meta property="og:description" content="Pesa Pubblica, via Melzo 19, Milano. Poi, per chi resta, pizza in via Melzo.">
+<meta property="og:description" content="Aperitivo alla Pesa Pubblica, via Melzo 19, poi pizza da Cocciuto. Dì se ci sei e guarda chi viene.">
 <style>
  :root{--bg:#7a1420;--card:#fffaf2;--ink:#1d1412;--acc:#c8962e}
  *{box-sizing:border-box}
@@ -23,7 +23,15 @@
  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
  .row .btn{margin:0}
  h2{font:600 15px system-ui,sans-serif;margin:26px 0 6px}
- @media(prefers-color-scheme:dark){:root{--card:#1c1614;--ink:#f3eadf}.btn{background:#1c1614}small{color:#b9a8a0}.d,.t b{color:#e9a2aa}.btn{border-color:#e9a2aa;color:#e9a2aa}.btn.p{background:#e9a2aa;color:#1c1614}}
+ form{display:grid;gap:10px}
+ input{font:16px system-ui,sans-serif;padding:13px;border-radius:12px;border:2px solid #d8c9bd;background:#fff;color:#1d1412;width:100%}
+ button.btn{width:100%;cursor:pointer}
+ .l{margin:6px 0 0;padding:0;list-style:none;font:15px/1.5 system-ui,sans-serif}
+ .l li{padding:6px 0;border-bottom:1px solid #eadfd5}
+ .l .nt{color:#6b5a55}
+ .ok{font:600 15px system-ui,sans-serif;color:#1d6b33;min-height:1.2em;margin:4px 0 0}
+ .cnt{font:600 15px system-ui,sans-serif;margin:16px 0 0}
+ @media(prefers-color-scheme:dark){:root{--card:#1c1614;--ink:#f3eadf}.btn{background:#1c1614}small{color:#b9a8a0}.d,.t b{color:#e9a2aa}.btn{border-color:#e9a2aa;color:#e9a2aa}.btn.p{background:#e9a2aa;color:#1c1614}input{background:#2a2220;color:#f3eadf;border-color:#4a3c37}.l li{border-color:#3a2f2b}.l .nt{color:#b9a8a0}.ok{color:#8fd19e}}
 </style>
 </head>
 <body>
@@ -31,27 +39,57 @@
 <p class="d">Lunedì 21 dicembre · 19:30</p>
 <h1>Aperitivo di Natale fra colleghi</h1>
 <div class="t">
- <b>19:30</b><div>Aperitivo alla <strong>Pesa Pubblica</strong>, via Melzo 19, Milano.<br><small>Niente prenotazione: chi arriva più tardi ci trova lì.</small></div>
- <b>20:45</b><div>Per chi resta, cena con <strong>pizza in via Melzo</strong>.<br><small>Il posto lo confermiamo nel gruppo.</small></div>
+ <b>19:30</b><div>Aperitivo alla <strong>Pesa Pubblica</strong>, via Melzo 19.<br><small>Senza prenotazione: chi arriva più tardi ci trova lì.</small></div>
+ <b>20:45</b><div>Per chi resta, pizza da <strong>Cocciuto</strong>, via Melzo 16, proprio di fronte.<br><small>Se cambia qualcosa lo trovi aggiornato qui e nel calendario.</small></div>
  <b>Come</b><div>M1 Porta Venezia o Palestro, 5 minuti a piedi. <a href="https://www.google.com/maps/search/?api=1&query=Pesa+Pubblica+Via+Melzo+19+Milano">Apri la mappa</a></div>
 </div>
 
 <h2>Ci sei?</h2>
-<div class="row">
- <a class="btn p" id="si" href="#">Ci sono</a>
- <a class="btn" id="no" href="#">Non ci sono</a>
-</div>
-<small>Si apre WhatsApp con il messaggio già scritto: mandalo a Danilo.</small>
+<form id="f">
+ <input id="nome" name="nome" maxlength="40" autocomplete="name" placeholder="Il tuo nome" required>
+ <input id="nota" name="nota" maxlength="80" placeholder="Nota (facoltativa): solo aperitivo, arrivo alle 20…">
+ <div class="row">
+  <button class="btn p" type="submit" value="si">Ci sono</button>
+  <button class="btn" type="submit" value="no">Non ci sono</button>
+ </div>
+</form>
+<p class="ok" id="ok" aria-live="polite"></p>
+<small>Se cambi idea, rimetti lo stesso nome e premi l’altro bottone.</small>
 
-<h2>Salvalo nel calendario</h2>
-<a class="btn" href="aperitivo.ics">iPhone, Mac, Outlook</a>
-<a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Aperitivo+di+Natale+fra+colleghi&dates=20261221T183000Z/20261221T220000Z&ctz=Europe/Rome&location=Pesa+Pubblica,+Via+Melzo+19,+Milano&details=Aperitivo+alla+Pesa+Pubblica+dalle+19:30.+Per+chi+resta,+pizza+in+via+Melzo+verso+le+20:45.">Google Calendar</a>
+<p class="cnt" id="cnt">Chi viene</p>
+<ul class="l" id="lista"><li>Carico l’elenco…</li></ul>
+
+<h2>Mettilo nel calendario</h2>
+<a class="btn" href="webcal://daniloaprigliano.github.io/anteprime/aperitivo-21-dicembre/aperitivo.ics">iPhone e Mac</a>
+<a class="btn" href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fdaniloaprigliano.github.io%2Fanteprime%2Faperitivo-21-dicembre%2Faperitivo.ics">Google Calendar</a>
+<small>È un calendario a cui ti iscrivi: se cambiano posto o orario, l’evento si aggiorna da solo. Con Outlook o altro: <a href="aperitivo.ics">scarica il file</a>.</small>
 </main>
 <script>
 {
- const n='',w=t=>'https://wa.me/'+n+'?text='+encodeURIComponent(t);
- document.getElementById('si').href=w('Ci sono all\u2019aperitivo di luned\u00ec 21! 🎄');
- document.getElementById('no').href=w('Lunedì 21 purtroppo non ci sono, divertitevi!');
+ const API='https://cruscotto-agenda.danilo-913.workers.dev/api/pubblico/adesioni/aperitivo-21-dicembre';
+ const $=id=>document.getElementById(id);
+ const mostra=d=>{
+  const a=(d&&d.adesioni)||[], si=a.filter(x=>x.risposta==='si'), no=a.filter(x=>x.risposta==='no');
+  $('cnt').textContent=si.length?('Chi viene: '+si.length):'Chi viene';
+  const ul=$('lista'); ul.textContent='';
+  const riga=(x,pre)=>{const li=document.createElement('li');li.textContent=pre+x.nome;if(x.nota){const s=document.createElement('span');s.className='nt';s.textContent=' · '+x.nota;li.appendChild(s);}ul.appendChild(li);};
+  si.forEach(x=>riga(x,'✅ ')); no.forEach(x=>riga(x,'— '));
+  if(!a.length){const li=document.createElement('li');li.textContent='Ancora nessuna risposta: sii il primo!';ul.appendChild(li);}
+ };
+ const errore=()=>{$('lista').innerHTML='';const li=document.createElement('li');li.textContent='L’elenco non si carica in questo momento: riprova fra poco.';$('lista').appendChild(li);};
+ const carica=()=>fetch(API,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(mostra).catch(errore);
+ try{const n=localStorage.getItem('aperitivo21_nome');if(n)$('nome').value=n;}catch(_){}
+ $('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const risposta=(e.submitter&&e.submitter.value)||'si', nome=$('nome').value.trim(), nota=$('nota').value.trim();
+  if(nome.length<2){$('ok').textContent='Scrivi il tuo nome.';$('nome').focus();return;}
+  $('ok').textContent='Salvo…';
+  fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome,risposta,nota})})
+   .then(r=>r.ok?r.json():Promise.reject())
+   .then(d=>{mostra(d);try{localStorage.setItem('aperitivo21_nome',nome);}catch(_){}$('ok').textContent=risposta==='si'?'Segnato, ci vediamo lunedì!':'Segnato, sarà per la prossima.';})
+   .catch(()=>{$('ok').textContent='Non sono riuscito a salvare: riprova fra poco.';});
+ });
+ carica(); setInterval(carica,60000);
 }
 </script>
 </body>
