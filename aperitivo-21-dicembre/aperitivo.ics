@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//daniloaprigliano.it//aperitivo//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:aperitivo-natale-2026-12-21@daniloaprigliano.it
+DTSTAMP:20261219T150000Z
+DTSTART:20261221T183000Z
+DTEND:20261221T220000Z
+SUMMARY:Aperitivo di Natale fra colleghi
+LOCATION:Pesa Pubblica\, Via Melzo 19\, 20129 Milano
+DESCRIPTION:Aperitivo alla Pesa Pubblica dalle 19:30 (senza prenotazione). Chi vuole resta poi a cena: pizza in via Melzo verso le 20:45 (posto da confermare). Info: https://daniloaprigliano.github.io/anteprime/aperitivo-21-dicembre/
+URL:https://daniloaprigliano.github.io/anteprime/aperitivo-21-dicembre/
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Aperitivo di Natale alle 19:30
+END:VALARM
+END:VEVENT
+END:VCALENDAR

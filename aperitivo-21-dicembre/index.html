@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Aperitivo di Natale · lunedì 21 dicembre</title>
+<meta property="og:title" content="Aperitivo di Natale · lunedì 21 dicembre, 19:30">
+<meta property="og:description" content="Pesa Pubblica, via Melzo 19, Milano. Poi, per chi resta, pizza in via Melzo.">
+<style>
+ :root{--bg:#7a1420;--card:#fffaf2;--ink:#1d1412;--acc:#c8962e}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+ .c{background:var(--card);max-width:560px;width:100%;border-radius:18px;padding:clamp(22px,5vw,40px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+ .d{color:var(--bg);font-weight:bold;letter-spacing:.02em;margin:0}
+ h1{font-size:clamp(30px,7vw,44px);line-height:1.05;margin:6px 0 20px}
+ .t{display:grid;grid-template-columns:4.2em 1fr;gap:14px 12px;margin:0 0 24px}
+ .t b{color:var(--bg)}
+ .t a{color:var(--ink)}
+ small{color:#6b5a55}
+ .btn{display:block;text-align:center;text-decoration:none;font:600 16px/1 system-ui,sans-serif;padding:15px;border-radius:12px;margin:10px 0;border:2px solid var(--bg);color:var(--bg);background:#fff}
+ .btn.p{background:var(--bg);color:#fff}
+ .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .row .btn{margin:0}
+ h2{font:600 15px system-ui,sans-serif;margin:26px 0 6px}
+ @media(prefers-color-scheme:dark){:root{--card:#1c1614;--ink:#f3eadf}.btn{background:#1c1614}small{color:#b9a8a0}.d,.t b{color:#e9a2aa}.btn{border-color:#e9a2aa;color:#e9a2aa}.btn.p{background:#e9a2aa;color:#1c1614}}
+</style>
+</head>
+<body>
+<main class="c">
+<p class="d">Lunedì 21 dicembre · 19:30</p>
+<h1>Aperitivo di Natale fra colleghi</h1>
+<div class="t">
+ <b>19:30</b><div>Aperitivo alla <strong>Pesa Pubblica</strong>, via Melzo 19, Milano.<br><small>Niente prenotazione: chi arriva più tardi ci trova lì.</small></div>
+ <b>20:45</b><div>Per chi resta, cena con <strong>pizza in via Melzo</strong>.<br><small>Il posto lo confermiamo nel gruppo.</small></div>
+ <b>Come</b><div>M1 Porta Venezia o Palestro, 5 minuti a piedi. <a href="https://www.google.com/maps/search/?api=1&query=Pesa+Pubblica+Via+Melzo+19+Milano">Apri la mappa</a></div>
+</div>
+
+<h2>Ci sei?</h2>
+<div class="row">
+ <a class="btn p" id="si" href="#">Ci sono</a>
+ <a class="btn" id="no" href="#">Non ci sono</a>
+</div>
+<small>Si apre WhatsApp con il messaggio già scritto: mandalo a Danilo.</small>
+
+<h2>Salvalo nel calendario</h2>
+<a class="btn" href="aperitivo.ics">iPhone, Mac, Outlook</a>
+<a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Aperitivo+di+Natale+fra+colleghi&dates=20261221T183000Z/20261221T220000Z&ctz=Europe/Rome&location=Pesa+Pubblica,+Via+Melzo+19,+Milano&details=Aperitivo+alla+Pesa+Pubblica+dalle+19:30.+Per+chi+resta,+pizza+in+via+Melzo+verso+le+20:45.">Google Calendar</a>
+</main>
+<script>
+{
+ const n='',w=t=>'https://wa.me/'+n+'?text='+encodeURIComponent(t);
+ document.getElementById('si').href=w('Ci sono all\u2019aperitivo di luned\u00ec 21! 🎄');
+ document.getElementById('no').href=w('Lunedì 21 purtroppo non ci sono, divertitevi!');
+}
+</script>
+</body>
+</html>
