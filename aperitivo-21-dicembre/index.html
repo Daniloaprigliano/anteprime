@@ -11,7 +11,7 @@
  :root{--bg:#7a1420;--card:#fffaf2;--ink:#1d1412;--acc:#c8962e}
  *{box-sizing:border-box}
  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
- .c{background:var(--card);max-width:560px;width:100%;border-radius:18px;padding:clamp(22px,5vw,40px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+ .c{position:relative;background:var(--card);max-width:560px;width:100%;border-radius:18px;padding:clamp(22px,5vw,40px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
  .d{color:var(--bg);font-weight:bold;letter-spacing:.02em;margin:0}
  h1{font-size:clamp(30px,7vw,44px);line-height:1.05;margin:6px 0 20px}
  .t{display:grid;grid-template-columns:4.2em 1fr;gap:14px 12px;margin:0 0 24px}
@@ -23,6 +23,7 @@
  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
  .row .btn{margin:0}
  h2{font:600 15px system-ui,sans-serif;margin:26px 0 6px}
+ .hat{position:absolute;top:-46px;right:-14px;width:110px;transform:rotate(14deg);filter:drop-shadow(0 6px 8px rgba(0,0,0,.3))}
  form{display:grid;gap:10px}
  input{font:16px system-ui,sans-serif;padding:13px;border-radius:12px;border:2px solid #d8c9bd;background:#fff;color:#1d1412;width:100%}
  button.btn{width:100%;cursor:pointer}
@@ -36,6 +37,7 @@
 </head>
 <body>
 <main class="c">
+<svg class="hat" viewBox="0 0 120 110" aria-hidden="true"><path d="M14 86 C30 40 62 10 96 22 C104 26 108 40 104 56 C98 44 88 40 80 46 C70 56 66 74 64 86 Z" fill="#d42a2a"/><path d="M80 46 C88 40 98 44 104 56 C100 50 92 48 86 52 Z" fill="#a81d1d"/><rect x="6" y="80" width="68" height="20" rx="10" fill="#fff"/><circle cx="104" cy="60" r="11" fill="#fff"/></svg>
 <p class="d">Lunedì 21 dicembre · 19:30</p>
 <h1>Aperitivo di Natale fra colleghi</h1>
 <div class="t">
