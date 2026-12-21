@@ -9,17 +9,17 @@ REFRESH-INTERVAL;VALUE=DURATION:PT1H
 X-PUBLISHED-TTL:PT1H
 BEGIN:VEVENT
 UID:aperitivo-natale-2026-12-21@daniloaprigliano.it
-SEQUENCE:2
-DTSTAMP:20261219T151800Z
-LAST-MODIFIED:20261219T151800Z
+SEQUENCE:3
+DTSTAMP:20261221T115500Z
+LAST-MODIFIED:20261221T115500Z
 DTSTART:20261221T180000Z
 DTEND:20261221T220000Z
 SUMMARY:Aperitivo di Natale fra colleghi
 LOCATION:Pesa Pubblica\, Via Melzo 19\, 20129 Milano
 DESCRIPTION:19:00 aperitivo alla Pesa Pubblica\, via Melzo 19 (senza prenot
- azione).\n20:45 per chi resta pizza da Cocciuto\, via Melzo 16.\nChi vien
- e e aggiornamenti: https://daniloaprigliano.github.io/anteprime/aperitivo-
- 21-dicembre/
+ azione). Poi chi vuole va a mangiare qualcosa insieme\, il posto si dec
+ ide lì.\nChi viene: https://daniloaprigliano.github.io/anteprime/aperiti
+ vo-21-dicembre/
 URL:https://daniloaprigliano.github.io/anteprime/aperitivo-21-dicembre/
 BEGIN:VALARM
 TRIGGER:-PT2H
